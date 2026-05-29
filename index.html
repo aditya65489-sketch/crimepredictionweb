@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrimeLens India — Predictive Crime Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo-area">
+    <div class="logo-title">CrimeLens</div>
+    <div class="logo-sub">India Crime Analytics<br>& Prediction System</div>
+  </div>
+  <div class="header-right">
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      LIVE ANALYSIS
+    </div>
+    <div class="dataset-tag">40,160 RECORDS · 29 CITIES · 2020–2024</div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="showPage('overview')">Overview</button>
+  <button class="nav-tab" onclick="showPage('crimes')">Crime Types</button>
+  <button class="nav-tab" onclick="showPage('cities')">City Analysis</button>
+  <button class="nav-tab" onclick="showPage('heatmap')">Heatmap</button>
+  <button class="nav-tab" onclick="showPage('predict')">AI Predictor</button>
+</nav>
+
+<!-- OVERVIEW PAGE -->
+<div id="page-overview" class="page active">
+
+  <div class="stats-row">
+    <div class="stat-card" style="--card-color: var(--accent)">
+      <div class="stat-label">Total Cases</div>
+      <div class="stat-value">40,160</div>
+      <div class="stat-desc">Across 29 major cities</div>
+    </div>
+    <div class="stat-card" style="--card-color: var(--accent2)">
+      <div class="stat-label">Crime Types</div>
+      <div class="stat-value">21</div>
+      <div class="stat-desc">Unique crime categories</div>
+    </div>
+    <div class="stat-card" style="--card-color: var(--green)">
+      <div class="stat-label">Cases Closed</div>
+      <div class="stat-value">49.9%</div>
+      <div class="stat-desc">Average closure rate</div>
+    </div>
+    <div class="stat-card" style="--card-color: var(--blue)">
+      <div class="stat-label">Top City</div>
+      <div class="stat-value">Delhi</div>
+      <div class="stat-desc">5,400 incidents reported</div>
+    </div>
+  </div>
+
+  <div class="chart-grid chart-grid-3" style="margin-bottom: 20px;">
+    <div class="chart-box">
+      <div class="chart-box-title">Trend Analysis</div>
+      <div class="chart-box-subtitle">Annual Crime Volume (2020–2024)</div>
+      <canvas id="yearChart"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">Crime Domain</div>
+      <div class="chart-box-subtitle">By Category</div>
+      <canvas id="domainChart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-grid chart-grid-2">
+    <div class="chart-box">
+      <div class="chart-box-title">Victim Demographics</div>
+      <div class="chart-box-subtitle">Gender Distribution</div>
+      <canvas id="genderChart"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">Victim Demographics</div>
+      <div class="chart-box-subtitle">Age Group Breakdown</div>
+      <canvas id="ageChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- CRIMES PAGE -->
+<div id="page-crimes" class="page">
+  <div class="stats-row">
+    <div class="stat-card" style="--card-color: var(--accent)">
+      <div class="stat-label">Most Common</div>
+      <div class="stat-value" style="font-size:1.4rem">BURGLARY</div>
+      <div class="stat-desc">1,980 cases reported</div>
+    </div>
+    <div class="stat-card" style="--card-color: var(--accent3)">
+      <div class="stat-label">Top Weapon</div>
+      <div class="stat-value" style="font-size:1.4rem">KNIFE</div>
+      <div class="stat-desc">5,835 incidents</div>
+    </div>
+    <div class="stat-card" style="--card-color: var(--purple)">
+      <div class="stat-label">Peak Month</div>
+      <div class="stat-value">JAN</div>
+      <div class="stat-desc">3,600 crimes recorded</div>
+    </div>
+    <div class="stat-card" style="--card-color: var(--blue)">
+      <div class="stat-label">Violent Crimes</div>
+      <div class="stat-value">11,472</div>
+      <div class="stat-desc">28.6% of all crimes</div>
+    </div>
+  </div>
+
+  <div class="chart-grid chart-grid-2" style="margin-bottom: 20px;">
+    <div class="chart-box">
+      <div class="chart-box-title">Crime Distribution</div>
+      <div class="chart-box-subtitle">All 21 Crime Types</div>
+      <canvas id="crimeBarChart" style="max-height: 380px;"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">Weapons Used</div>
+      <div class="chart-box-subtitle">Frequency by Type</div>
+      <canvas id="weaponChart"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-grid chart-grid-full">
+    <div class="chart-box">
+      <div class="chart-box-title">Seasonal Pattern</div>
+      <div class="chart-box-subtitle">Monthly Crime Volume Across All Years</div>
+      <canvas id="monthlyChart" style="max-height: 240px;"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- CITIES PAGE -->
+<div id="page-cities" class="page">
+  <div class="chart-grid chart-grid-2" style="margin-bottom: 20px;">
+    <div class="chart-box">
+      <div class="chart-box-title">Top Cities by Crime Volume</div>
+      <div class="chart-box-subtitle">All 29 Cities Ranked</div>
+      <canvas id="cityBarChart" style="max-height: 400px;"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">Case Closure Rate</div>
+      <div class="chart-box-subtitle">% of Cases Resolved by City</div>
+      <canvas id="closureChart" style="max-height: 400px;"></canvas>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <div class="chart-box-title">Detailed City Breakdown</div>
+    <div class="chart-box-subtitle">Complete Rankings Table</div>
+    <table class="city-table" id="cityTable"></table>
+  </div>
+</div>
+
+<!-- HEATMAP PAGE -->
+<div id="page-heatmap" class="page">
+  <div class="chart-box" style="margin-bottom: 20px;">
+    <div class="chart-box-title">Crime Frequency Heatmap</div>
+    <div class="chart-box-subtitle">City × Month — Darker = More Crimes</div>
+    <div class="heatmap-wrap" id="heatmapContainer"></div>
+  </div>
+  <div class="chart-grid chart-grid-2">
+    <div class="chart-box">
+      <div class="chart-box-title">City Crime Radar</div>
+      <div class="chart-box-subtitle">Top 5 Cities — Weapon Breakdown</div>
+      <canvas id="radarChart"></canvas>
+    </div>
+    <div class="chart-box">
+      <div class="chart-box-title">Crime Domain by City</div>
+      <div class="chart-box-subtitle">Top 8 Cities Distribution</div>
+      <canvas id="stackedChart" style="max-height: 300px;"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- PREDICT PAGE -->
+<div id="page-predict" class="page">
+  <div class="predict-layout">
+    <div>
+      <div class="predict-form">
+        <h2>PREDICT</h2>
+        <p>Select parameters to predict the most likely crime type and get AI-powered risk analysis for any city and time period.</p>
+
+        <div class="form-group">
+          <label>City</label>
+          <select id="p-city">
+            <option>Ahmedabad</option><option>Agra</option><option>Bangalore</option>
+            <option>Bhopal</option><option>Chennai</option><option selected>Delhi</option>
+            <option>Faridabad</option><option>Ghaziabad</option><option>Hyderabad</option>
+            <option>Indore</option><option>Jaipur</option><option>Kalyan</option>
+            <option>Kanpur</option><option>Kolkata</option><option>Lucknow</option>
+            <option>Ludhiana</option><option>Meerut</option><option>Mumbai</option>
+            <option>Nagpur</option><option>Nashik</option><option>Patna</option>
+            <option>Pune</option><option>Rajkot</option><option>Srinagar</option>
+            <option>Surat</option><option>Thane</option><option>Varanasi</option>
+            <option>Vasai</option><option>Visakhapatnam</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Month</label>
+            <select id="p-month">
+              <option value="1">January</option><option value="2">February</option>
+              <option value="3">March</option><option value="4">April</option>
+              <option value="5">May</option><option value="6" selected>June</option>
+              <option value="7">July</option><option value="8">August</option>
+              <option value="9">September</option><option value="10">October</option>
+              <option value="11">November</option><option value="12">December</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <select id="p-year">
+              <option>2025</option><option>2026</option><option>2027</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Victim Age</label>
+            <input type="number" id="p-age" value="28" min="1" max="90">
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select id="p-gender">
+              <option>Male</option><option>Female</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Time of Day</label>
+          <select id="p-time">
+            <option>Early Morning (00:00–06:00)</option>
+            <option>Morning (06:00–12:00)</option>
+            <option selected>Afternoon (12:00–18:00)</option>
+            <option>Night (18:00–24:00)</option>
+          </select>
+        </div>
+
+        <button class="predict-btn" onclick="runPrediction()">RUN PREDICTION</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="result-panel">
+        <div class="result-placeholder" id="resultPlaceholder">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+            <circle cx="30" cy="30" r="28" stroke="currentColor" stroke-width="2"/>
+            <path d="M30 18v14l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <p>Configure parameters and run the prediction model to see crime risk analysis and AI-generated insights.</p>
+        </div>
+        <div class="result-content" id="resultContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  CrimeLens India · Built on 40,160 real crime records · 29 cities · For educational use
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
